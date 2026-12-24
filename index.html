@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAR: xuất khẩu, nhập khẩu, lạm phát và tăng trưởng của Mỹ</title><meta name="description" content="A VAR for US exports, imports, inflation and GDP growth, 1970–2021, with robustness checks and out-of-sample forecasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#f6f4ef;--panel:#ffffff;--ink:#14212b;--mut:#5a6670;--line:#dcd8cf;--grid:rgba(20,33,43,.09);
+ --c1:#0f8f7e;--c1s:#0b7466;--c2:#d08a12;--c2s:#a86c06;--c3:#d4493f;--c3s:#b3352c;--c4:#4f5fd1;--ok:#16935f;--bad:#cf3b3b;--onacc:#ffffff;
+ --serif:"Noto Serif",Georgia,"Times New Roman",serif;--sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1416;--panel:#172024;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#3cc9b4;--c1s:#5fd8c5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0f1416}}
+:root[data-theme=dark]{--bg:#0f1416;--panel:#172024;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#3cc9b4;--c1s:#5fd8c5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0f1416}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+html[lang=vi] .en,html[lang=en] .vi{display:none!important}html[lang=vi] .vi,html[lang=en] .en{display:inline}html[lang=vi] .vi.b,html[lang=en] .en.b{display:block}
+a{color:var(--c1s)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}svg.ch text{font-family:var(--sans);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}svg.ch text[fill="var(--onacc)"]{stroke:none}
+#tip{position:fixed;z-index:90;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font:12.5px/1.45 var(--sans);opacity:0;transition:opacity .15s;box-shadow:0 10px 28px -12px rgba(0,0,0,.45);max-width:260px}#tip.on{opacity:1}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:999px;white-space:nowrap}.top nav a:hover,.top nav a.on{color:var(--ink);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.btn{font:600 12.5px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;min-width:38px}.btn:hover{border-color:var(--c1)}
+.btn .on{font-weight:800}.btn .off{opacity:.45}
+.katex{font-size:1.04em}.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.kpi b span,.grid b span{font:inherit!important;margin:0!important;color:inherit!important;display:inline}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(36px,7vh,80px) 0 30px}
+.eyebrow{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c1s)}
+h1{font:700 clamp(30px,3.6vw,48px)/1.12 var(--serif);margin:12px 0 14px}
+.lede{font-size:clamp(16px,1.4vw,19px);color:var(--mut);margin:0 0 20px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi div{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}.kpi b{display:block;font:700 26px/1.1 var(--serif);color:var(--c1s)}.kpi span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.4}
+.figc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px 10px;box-shadow:0 30px 60px -44px rgba(0,0,0,.4)}.figc p{font-size:12.5px;color:var(--mut);margin:6px 2px 2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.cards a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:transform .25s,border-color .25s}.cards a:hover{transform:translateY(-3px);border-color:var(--c1)}
+.cards small{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c2s)}.cards h3{font:700 21px/1.25 var(--serif);margin:8px 0 8px}.cards p{margin:0;font-size:14.5px;color:var(--mut)}
+h2{font:700 clamp(22px,2.4vw,30px)/1.2 var(--serif);margin:40px 0 14px}
+.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.find div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px 14px 14px 6px;padding:14px 18px;font-size:15px}.find b{display:block;font:700 22px var(--serif);color:var(--c)}
+footer{margin:46px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cards,.find{grid-template-columns:1fr}}
+
+.figc svg{display:block;width:100%;height:auto}</style></head><body>
+<header class="top"><span class="brand">VAR · US macro</span><nav></nav><button class="btn" id="lg"><span data-l="vi">VI</span> / <span data-l="en">EN</span></button><button class="btn" id="th" aria-label="theme">☾</button></header>
+<div class="wrap"><section class="hero"><div><div class="eyebrow"><span class="vi">Nghiên cứu định lượng · Kinh tế lượng chuỗi thời gian</span><span class="en">Quantitative research · Time series econometrics</span></div>
+<h1><span class="vi">Tương tác giữa xuất khẩu, nhập khẩu, lạm phát và tăng trưởng của Mỹ, 1970–2021</span><span class="en">Interactions among US exports, imports, inflation and growth, 1970–2021</span></h1>
+<p class="lede"><span class="vi">Mô hình VAR(1) trên bốn chuỗi World Bank qua 52 năm, với kiểm tra độ vững theo giai đoạn, thứ tự biến và dự báo ngoài mẫu.</span><span class="en">A VAR(1) on four World Bank series over 52 years, with robustness checks by period and variable ordering and an out-of-sample test.</span></p>
+<div class="kpi"><div><b>VAR(1)</b><span class="vi">4 biến, 50 quan sát hiệu dụng</span><span class="en">4 variables, 50 effective observations</span></div><div><b><span class="vi">+0,88</span><span class="en">+0.88</span></b><span class="vi">điểm tăng trưởng trong năm có cú sốc xuất khẩu 1σ</span><span class="en">pp of growth in the year of a 1σ export shock</span></div><div><b><span class="vi">+1,28 → −0,04</span><span class="en">+1.28 → −0.04</span></b><span class="vi">hệ số tăng trưởng → lạm phát, trước và từ 1983</span><span class="en">growth → inflation coefficient, before and from 1983</span></div><div><b><span class="vi">0,99–1,42</span><span class="en">0.99–1.42</span></b><span class="vi">tỷ số RMSE so với trung bình lịch sử</span><span class="en">RMSE ratio to the historical mean</span></div></div></div>
+<div class="figc"><svg id="G" viewBox="0 0 520 330" role="img" aria-label="GDP growth response to an export shock"></svg><p><span class="vi">Phản ứng của tăng trưởng GDP với cú sốc xuất khẩu 1σ, khoảng tin cậy 95%.</span><span class="en">Response of GDP growth to a 1σ export shock, 95% confidence interval.</span></p></div></section>
+<div class="cards"><a href="presentation/"><small><span class="vi">Trình bày</span><span class="en">Presentation</span></small><h3><span class="vi">Bản trình bày cuộn</span><span class="en">Scroll presentation</span></h3><p><span class="vi">35 phần từ bối cảnh đến kết luận, biểu đồ tương tác, song ngữ VI/EN, sáng/tối.</span><span class="en">35 steps from background to conclusion, interactive charts, VI/EN, light/dark.</span></p></a><a href="report/"><small><span class="vi">Báo cáo</span><span class="en">Report</span></small><h3><span class="vi">Báo cáo nghiên cứu</span><span class="en">Research report</span></h3><p><span class="vi">Dữ liệu, phương pháp, kết quả, độ vững, dự báo và hạn chế.</span><span class="en">Data, method, results, robustness, forecasting and limitations.</span></p></a><a href="https://github.com/lenguyenquocthang/us-trade-inflation-growth-var"><small><span class="vi">Mã nguồn</span><span class="en">Code</span></small><h3><span class="vi">Dữ liệu và mã Python</span><span class="en">Data and Python code</span></h3><p><span class="vi">Bốn chuỗi 1970–2021 và mã tái lập mọi con số.</span><span class="en">The four series, 1970–2021, and code that reproduces every number.</span></p></a></div>
+<h2><span class="vi">Kết quả chính</span><span class="en">Key findings</span></h2><div class="find">
+<div style="--c:var(--c1)"><b><span class="vi">Cú sốc xuất khẩu</span><span class="en">Export shock</span></b><span class="vi">Tăng trưởng cao hơn 0,88 điểm trong cùng năm, thấp hơn 0,58 điểm năm sau; từ năm thứ hai không còn ý nghĩa ở mức 5%.</span><span class="en">Growth is 0.88 points higher in the same year and 0.58 lower the next; from year two the effect is insignificant at 5%.</span></div>
+<div style="--c:var(--c3)"><b><span class="vi">Tăng trưởng → lạm phát</span><span class="en">Growth → inflation</span></b><span class="vi">Quan hệ Granger mạnh nhất, nhưng đến từ 1972–1982 và không còn từ 1983.</span><span class="en">The strongest Granger link, but it comes from 1972–1982 and is absent from 1983.</span></div>
+<div style="--c:var(--c4)"><b><span class="vi">Xuất khẩu và nhập khẩu</span><span class="en">Exports and imports</span></b><span class="vi">Đảo thứ tự biến làm tỷ phần giải thích đổi từ 69% xuống 0,5%; dữ liệu không xác định được chiều dẫn dắt.</span><span class="en">Reversing the ordering moves the explained share from 69% to 0.5%; the data do not show which leads.</span></div>
+<div style="--c:var(--c2)"><b><span class="vi">Dự báo</span><span class="en">Forecasting</span></b><span class="vi">Trên 21 năm ngoài mẫu, VAR không tốt hơn trung bình lịch sử.</span><span class="en">Over 21 out-of-sample years the VAR does not beat the historical mean.</span></div></div>
+<footer>Lê Nguyễn Quốc Thắng · <span class="vi">Trường Đại học Tài chính – Marketing</span><span class="en">University of Finance – Marketing</span> · <span class="vi">Kết quả mô tả quan hệ thống kê, không phải tác động nhân quả.</span><span class="en">Results describe statistical associations, not causal effects.</span> · <span class="vi">Dữ liệu: World Bank Open Data (CC BY 4.0).</span><span class="en">Data: World Bank Open Data (CC BY 4.0).</span></footer></div>
+<script>const D=[[0.879155, -0.583185, -0.405823, -0.110599, 0.06617, 0.095023, 0.056072, 0.012145, -0.010324], [0.106586, -1.108007, -0.78664, -0.376892, -0.111437, -0.022489, -0.048749, -0.083441, -0.089062], [1.519601, -0.087597, 0.01883, 0.191958, 0.289498, 0.272604, 0.184602, 0.087494, 0.034689]];let L='vi';try{L=localStorage.getItem('ustrade-lang')||((navigator.language||'vi').startsWith('vi')?'vi':'en')}catch(e){}
+const r=document.documentElement,g=document.getElementById('G');
+const f=(v,s)=>{let t=(s&&v>=0?'+':'')+v.toFixed(s?2:0);t=t.replace('-','−');return L==='vi'?t.replace('.',','):t};
+function draw(){const X=h=>44+h/8*450,Y=v=>280-(v+1.4)/3.2*250,p=a=>a.map((v,h)=>(h?'L':'M')+X(h)+','+Y(v)).join('');let s='';
+[-1,0,1].forEach(v=>s+=`<line x1="44" x2="494" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--mut)'}"/><text x="34" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${f(v)}</text>`);
+D[0].forEach((v,h)=>s+=`<text x="${X(h)}" y="302" text-anchor="middle" font-size="12" fill="var(--mut)">${h}</text>`);
+s+=`<path d="${p(D[2])}L${D[1].map((v,h)=>[X(h),Y(v)]).reverse().map(q=>q.join(',')).join('L')}Z" fill="var(--c1)" opacity=".18"/><path d="${p(D[0])}" fill="none" stroke="var(--c1)" stroke-width="3"/>`;
+D[0].forEach((v,h)=>{const k=D[1][h]>0||D[2][h]<0;s+=`<circle cx="${X(h)}" cy="${Y(v)}" r="${k?6:3.5}" fill="${k?'var(--c1)':'var(--panel)'}" stroke="var(--c1)" stroke-width="2"/>`+(k?`<text x="${X(h)+12}" y="${Y(v)+(v<0?18:0)}" font-size="15" font-weight="700" fill="var(--ink)">${f(v,1)}</text>`:'')});
+s+=`<text x="269" y="324" text-anchor="middle" font-size="12" fill="var(--mut)">${L==='vi'?'năm sau cú sốc':'years after the shock'}</text>`;g.innerHTML=s}
+function set(){r.lang=L;document.querySelectorAll('#lg span').forEach(s=>s.className=s.dataset.l===L?'on':'off');draw()}
+document.getElementById('lg').onclick=()=>{L=L==='vi'?'en':'vi';try{localStorage.setItem('ustrade-lang',L)}catch(e){}set()};
+try{const t=localStorage.getItem('ustrade-theme');if(t)r.dataset.theme=t}catch(e){}
+document.getElementById('th').onclick=()=>{const k=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=k?'light':'dark';try{localStorage.setItem('ustrade-theme',r.dataset.theme)}catch(e){}};set()</script></body></html>
