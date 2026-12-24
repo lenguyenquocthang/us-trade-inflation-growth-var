@@ -183,7 +183,26 @@ details.deep>div{padding:2px 12px 10px;overflow-x:auto;font-size:15px}
 @media(max-width:900px){#spine{left:0;width:100%}.map{gap:5px}.map button{padding:6px 10px}.map button b{font-size:13px}.pill.lg span{padding:2px 6px;font-size:10.5px}.top{gap:6px;padding:0 10px}}
 
 @media(min-width:901px) and (max-height:740px){.step p{font-size:14px;line-height:1.52;margin-bottom:7px}.step h3{font-size:25px}.step .katex{font-size:1.05em}.step .katex-display{margin:.4em 0}}.step[data-m=end] .body{padding-bottom:20px}</style>
-</head>
+<style id="guard">
+@media(min-width:901px){
+html body .step{opacity:1;transform:none}
+html body .step .body{opacity:0;visibility:hidden;transition:opacity .14s linear,visibility 0s .14s}
+html body .step.on .body{opacity:1;visibility:visible;transition:opacity .32s ease .4s,visibility 0s .4s}
+html body .stage{transition:left .4s var(--ease),right .4s var(--ease),top .4s var(--ease),bottom .4s var(--ease),opacity .3s}
+html body .stagebox{transition:border-color .6s}
+html body .step[data-m=bar] .body{position:sticky;bottom:2.4vh}
+}
+html body .lay{transition:opacity .3s ease .14s,transform .5s var(--ease) .1s}
+#lt{display:none!important}
+
+@media(min-width:1241px) and (max-width:1470px){html body header.top #pills>*{padding-left:7px;padding-right:7px;font-size:11px}html body header.top #pills{gap:4px}}
+@media(min-width:901px){html body header.top .nav{position:static;box-shadow:none;background:none;padding:0;gap:4px;border:0;flex:none;font-size:12px;margin:0 4px}
+html body header.top .nav button{width:24px;height:24px;line-height:1;padding:0}#cnt{min-width:40px;text-align:center}}
+@media(min-width:901px) and (max-width:1240px){html body header.top .nav{display:none}}
+@media(max-width:900px){html body .nav{display:none}}
+
+@media(min-width:901px){html body #spine{transition:left .4s var(--ease),width .4s var(--ease),opacity .4s}}
+</style></head>
 <body data-m="full" data-s="l">
 <header class="top"><span class="brand" data-k="brand"></span><span id="pills"></span><button class="pill lg" id="lg" aria-label="Language"><span data-l="vi">VI</span><span data-l="en">EN</span></button><button class="pill" id="th" data-k="th"></button></header>
 <div id="bar"></div>
@@ -363,7 +382,7 @@ function spTarget(p,w,h){const sm=w<520,top=sm?3:5,sh=sm?STRIP()-6:STRIP()-8,pad
   else{const lo=lerp(D.rl[0],D.rd[0],mode),hi=lerp(D.rl[1],D.rd[1],mode),pd=(hi-lo)*.1,hl=p.hl&&p.hl.length?p.hl.includes(k):true;s={x0:bx,x1:bx+bw,y0:top+17,y1:top+sh,lo:lo-pd,hi:hi+pd,a:1,m:mode,h:hl?1:.32}}
   S_[k]=s});
  G.ser=S_;return G}
-function spBuild(){const L0=LAY,svg=$('#spine');svg.innerHTML='';SPINE.svg=svg;const E={};LAY=svg;
+function spBuild(){const L0=LAY,svg=$('#spine');svg.innerHTML='';SPINE.svg=svg;if(!SPINE.ro&&window.ResizeObserver){SPINE.ro=new ResizeObserver(()=>{if(!SPINE.last||!SPINE.st)return;cancelAnimationFrame(SPINE.rf);SPINE.rf=requestAnimationFrame(()=>{const p=SPINE.last[0],w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;SPINE.A.stop();SPINE.st=spTarget(p,w,h);SPINE.st.key=SPINE.st.key||SPINE.key;spDraw()})});SPINE.ro.observe(svg)}const E={};LAY=svg;
  E.bands=S('g',{},svg);[[1973,1982.9,'Lạm phát cao 1973–82'],[2008,2009.99,'Khủng hoảng 2008'],[2020,2021,'Đại dịch']].forEach(b=>{const g=S('g',{},E.bands);S('rect',{fill:css('--b'),opacity:.1},g);S('text',{'font-size':10.5,fill:css('--b')},g,b[2]);g.__y=[b[0],b[1]]});
  E.box=SK.map(k=>S('rect',{rx:9,fill:css('--paper'),stroke:css('--line'),'stroke-width':1},svg));
  E.ax=S('g',{},svg);E.band=S('rect',{fill:css('--b'),opacity:0},svg);
@@ -603,12 +622,12 @@ V.ask=function(){const A=mkA(),keys=['EX','IM','ICP','GDPG'],cx=W/2,cy=H*.42,R=M
 function wrapTxt(par,x,y,txt,max,size,lh){const w=txt.split(' ');let l='',n=0;const out=[];w.forEach(t=>{if((l+' '+t).trim().length>max){out.push(l);l=t}else l=(l+' '+t).trim()});out.push(l);out.forEach((s,i)=>S('text',{x,y:y+i*lh,'font-size':size,fill:ink()},par,s));return out.length}
 /* vars: nguồn dữ liệu và định nghĩa bốn biến */
 V.vars=function(){const keys=['EX','IM','ICP','GDPG'],D_=[['Xuất khẩu hàng hóa và dịch vụ','Exports of goods and services','% GDP','% of GDP','Giá trị hàng hóa, dịch vụ xuất khẩu so với GDP.','Value of exported goods and services relative to GDP.'],['Nhập khẩu hàng hóa và dịch vụ','Imports of goods and services','% GDP','% of GDP','Giá trị hàng hóa, dịch vụ nhập khẩu so với GDP.','Value of imported goods and services relative to GDP.'],['Lạm phát giá tiêu dùng','Inflation, consumer prices','% năm','% per year','Phần trăm thay đổi hằng năm của chi phí giỏ hàng tiêu dùng trung bình.','Annual percentage change in the cost of the average consumer basket.'],['Tăng trưởng GDP','GDP growth','% năm','% per year','Tăng trưởng GDP hằng năm theo giá thị trường, tính trên đồng nội tệ không đổi.','Annual GDP growth at market prices, based on constant local currency.']];
- S('text',{x:fs(20),y:fs(30),'font-size':fs(13),'font-weight':700,fill:ink()},LAY,'World Bank Open Data · Hoa Kỳ · hằng năm · 1970–2021 · 52 quan sát');
+ S('text',{x:fs(20),y:fs(30),'font-size':fs(13),'font-weight':700,fill:ink()},LAY,W<700?'World Bank · 1970–2021 · 52 quan sát':'World Bank Open Data · Hoa Kỳ · hằng năm · 1970–2021 · 52 quan sát');
  const rh=(H-fs(60)-fs(20))/4,x0=fs(20),w=W-fs(40);
  keys.forEach((k,i)=>{const g=S('g',{}),y=fs(50)+i*rh;S('rect',{x:x0,y,width:w,height:rh-fs(10),rx:fs(10),fill:css('--paper'),stroke:col(k),'stroke-width':fs(2)},g);
   S('text',{x:x0+fs(16),y:y+fs(26),'font-size':fs(20),'font-weight':700,fill:col(k)},g,k);S('text',{x:x0+fs(16),y:y+fs(46),'font-size':fs(11),fill:mut()},g,LANG==='en'?D_[i][3]:D_[i][2]);
-  S('text',{x:x0+fs(90),y:y+fs(24),'font-size':fs(13.5),'font-weight':700,fill:ink()},g,LANG==='en'?D_[i][1]:D_[i][0]);
-  wrapTxt(g,x0+fs(90),y+fs(42),LANG==='en'?D_[i][5]:D_[i][4],Math.max(14,Math.floor((w-(W<700?fs(130):fs(250))-fs(90))/(fs(11.5)*.52))),fs(11.5),fs(14));
+  S('text',{x:x0+fs(90),y:y+fs(24),'font-size':fs(13.5),'font-weight':700,fill:ink()},g,W<700?(LANG==='en'?['Exports','Imports','CPI inflation','GDP growth'][i]:['Xuất khẩu','Nhập khẩu','Lạm phát CPI','Tăng trưởng GDP'][i]):LANG==='en'?D_[i][1]:D_[i][0]);
+  if(W>=700)wrapTxt(g,x0+fs(90),y+fs(42),LANG==='en'?D_[i][5]:D_[i][4],Math.max(14,Math.floor((w-(W<700?fs(130):fs(250))-fs(90))/(fs(11.5)*.52))),fs(11.5),fs(14));
   const sx=x0+w-(W<700?fs(104):fs(150)),sw=W<700?fs(88):fs(132),lo=Math.min(...SER[k]),hi=Math.max(...SER[k]);S('path',{d:pathOf(YR.map((y_,j)=>[sx+j/51*sw,y+rh-fs(24)-(SER[k][j]-lo)/(hi-lo)*(rh-fs(42))])),fill:'none',stroke:col(k),'stroke-width':fs(1.8)},g);
   S('text',{x:sx+sw,y:y+fs(16),'text-anchor':'end','font-size':fs(10.5),fill:mut()},g,fv(lo,1)+' → '+fv(hi,1));fadeIn(g,500,i*180)});
  return{set(){},destroy(){}}};
@@ -664,13 +683,13 @@ const REFS=[
  ['R10','USAFacts, <i>US economy statistics and data trends</i>.','https://usafacts.org']];
 const STEPS=[
 {m:'bar',sd:'l',ch:1,v:'lines',p:{},k:'1.1 · Dữ liệu',h:'Bốn chuỗi, 52 năm',
- html:T`<p>Nghiên cứu dùng số liệu hằng năm của World Bank giai đoạn 1970–2021 (52 quan sát): xuất khẩu EX và nhập khẩu IM tính theo % GDP, lạm phát giá tiêu dùng ICP và tăng trưởng GDP (GDPG) tính theo % mỗi năm.</p><p>Có hai nhóm: EX và IM tăng dần từ khoảng 5% lên 12–17% GDP, còn ICP và GDPG dao động quanh một mức.</p>`,
+ html:T`<p>Khi vẽ trên cùng một trục thời gian, bốn chuỗi chia thành hai nhóm. EX và IM tăng dần từ khoảng 5% lên 12–17% GDP, còn ICP và GDPG dao động quanh một mức.</p>`,
  ref:['R2'],s:'Hai chuỗi đi lên, hai chuỗi dao động quanh một mức. Khác biệt này quyết định cách xử lý ở chương sau.'},
 {m:'bar',sd:'l',ch:1,v:'lines',p:{focus:'ICP',bands:true,marks:true},k:'1.2 · Lạm phát',h:'Lạm phát đổi chế độ',
  html:T`<p>Khủng hoảng năng lượng 1973 đẩy lạm phát lên 11,05% năm 1974 và đỉnh 13,55% năm 1980. Từ giữa thập niên 1980 lạm phát về quanh 2–5%, xuống âm (−0,36%) năm 2009, rồi nhảy lên 4,70% năm 2021 khi nền kinh tế mở cửa lại sau đại dịch.</p><p>"mức lạm phát bình thường" của Mỹ không cố định mà đổi theo giai đoạn. Điều đó làm các kiểm định ở chương sau khó đọc hơn.</p>`,
  ref:['R9','R10'],s:'Lạm phát đổi chế độ quanh 1973–1982, nên một mức trung bình cho cả 52 năm che mất khác biệt giữa các giai đoạn.'},
 {m:'full',sd:'l',ch:1,v:'stats',p:{hl:true},k:'1.3 · Thống kê mô tả',h:'Trung bình, trung vị và độ biến động',
- html:T`<p>Mỗi hàng là một chuỗi: thanh mảnh đi từ giá trị nhỏ nhất đến lớn nhất, thanh đậm là ±1 độ lệch chuẩn. Với EX, IM và GDPG, trung bình (chấm đặc) gần như trùng trung vị (chấm rỗng). Riêng ICP: trung bình 3,96% nhưng trung vị chỉ 3,18%, vì những năm lạm phát cao kéo trung bình lên khoảng 0,77 điểm phần trăm.</p><p>Độ lệch chuẩn: EX 2,12; IM 3,32; ICP 2,87; GDPG 2,14.</p>`,
+ html:T`<p>Mỗi hàng là một chuỗi: thanh mảnh đi từ giá trị nhỏ nhất đến lớn nhất, thanh đậm là ±1 độ lệch chuẩn. Với EX, IM và GDPG, trung bình (chấm đặc) gần như trùng trung vị (chấm rỗng). Riêng ICP: trung bình 3,96% nhưng trung vị chỉ 3,18%, vì những năm lạm phát cao kéo trung bình lên khoảng 0,77 điểm phần trăm.</p><p>Độ lệch chuẩn: EX 2,12; IM 3,32; ICP 2,87; GDPG 2,13.</p>`,
  s:'Phân phối của ICP lệch phải. Trung vị phản ánh mức điển hình tốt hơn trung bình.'},
 {m:'sl',sd:'l',ch:2,v:'adf',p:{mode:'lvl'},k:'2.1 · Nghiệm đơn vị',h:'ADF: ba chuỗi có nghiệm đơn vị',
  html:T`<p>Chuỗi dừng dao động quanh một mức cố định; chuỗi có nghiệm đơn vị thì không. Giả thuyết gốc của kiểm định ADF là chuỗi có nghiệm đơn vị, bị bác bỏ khi p-value dưới 5%.</p><p>Kết quả (có hằng số, chọn số trễ theo BIC): EX p = 0,283, IM p = 0,312, ICP p = 0,145: đều không bác bỏ, tức không dừng. GDPG có p gần 0 nên dừng ngay ở mức. KPSS, với giả thuyết gốc là chuỗi dừng, cho cùng kết luận. Khi thêm xu thế, kết quả ADF của EX phụ thuộc số trễ (p từ dưới 0,001 đến 0,52).</p><p>$$\Delta y_t=\alpha+\gamma y_{t-1}+\sum_{i=1}^{k}\delta_i\Delta y_{t-i}+\varepsilon_t,\qquad H_0:\gamma=0$$</p>`,
@@ -678,15 +697,15 @@ const STEPS=[
 {m:'sl',sd:'l',ch:2,v:'adf',p:{mode:'d1'},k:'2.2 · Sai phân bậc 1',h:'Sau một lần sai phân, cả ba đều dừng',
  html:T`<p>Lấy sai phân $\Delta y_t=y_t-y_{t-1}$ (thay đổi so với năm trước) thì p-value của EX, IM, ICP đều dưới 0,0001, và KPSS không còn bác bỏ tính dừng (p ≥ 0,10). Ba chuỗi này là tích hợp bậc 1, I(1). GDPG vốn đã dừng nên giữ nguyên ở mức.</p>`,
  ref:['R8'],s:'Một lần sai phân là đủ: ba chuỗi I(1) thành dừng.'},
-{m:'full',sd:'r',ch:2,v:'morph',p:{s:'EX',mode:'lvl'},k:'2.3 · Nhìn tính dừng',h:'Xuất khẩu theo mức: trung bình trượt tăng dần',
+{m:'full',sd:'r',ch:2,v:'morph',p:{s:'EX',mode:'lvl'},k:'2.3 · Quan sát tính dừng',h:'Xuất khẩu theo mức: trung bình trượt tăng dần',
  html:T`<p>Đường nét đứt là trung bình trượt 10 năm. Với xuất khẩu theo mức, trung bình này tăng từ khoảng 6% lên hơn 12% GDP, cho thấy chuỗi không dao động quanh một mức cố định.</p>`,
  s:'Trung bình thay đổi theo thời gian là dấu hiệu của chuỗi không dừng.'},
 {m:'full',sd:'r',ch:2,v:'morph',p:{s:'EX',mode:'d1'},k:'2.4 · Sai phân hoá',h:'Xuất khẩu sau khi lấy sai phân',
  html:T`<p>Cùng dữ liệu nhưng vẽ thay đổi hằng năm: đường trung bình trượt giờ nằm quanh 0 và phần lớn chuỗi nằm trong dải ±2 độ lệch chuẩn. Chuỗi dao động quanh một mức cố định.</p>`,
  s:'Sau sai phân, trung bình ổn định quanh 0: chuỗi dừng.'},
 {m:'full',sd:'r',ch:2,v:'morph',p:{s:'ICP',mode:'d1'},k:'2.5 · Một lưu ý',h:'Với lạm phát, thận trọng hơn',
- html:T`<p>ICP vốn là một tỷ lệ (% thay đổi giá), nên về lý thuyết nó khó có nghiệm đơn vị thực sự; ADF không bác bỏ phần vì mẫu chỉ có 52 năm, phần vì lạm phát đổi chế độ 1973–1982. Lấy sai phân ICP biến nó thành "gia tốc lạm phát", khó diễn giải hơn mức lạm phát, và có nguy cơ sai phân quá mức.</p><p>Mô hình chính dùng ΔICP theo kết quả ADF. Khi đưa ICP vào ở mức, quan hệ GDPG → lạm phát vẫn có ý nghĩa (p = 0,006), còn IM → EX mất ý nghĩa (p = 0,074).</p>`,
- s:'Kết quả ADF nói I(1), nhưng ý nghĩa kinh tế của ICP gợi ý thận trọng khi sai phân.'},
+ html:T`<p>ICP vốn là một tỷ lệ (% thay đổi giá), nên về lý thuyết nó khó có nghiệm đơn vị thực sự; ADF không bác bỏ phần vì mẫu chỉ có 52 năm, phần vì lạm phát đổi chế độ 1973–1982. Lấy sai phân ICP biến nó thành "gia tốc lạm phát", khó diễn giải hơn mức lạm phát, và có nguy cơ sai phân quá mức.</p><p>Mô hình chính dùng ΔICP theo kết quả ADF. Khi đưa ICP vào ở mức, quan hệ GDPG → lạm phát vẫn có ý nghĩa (p = 0,005), còn IM → EX mất ý nghĩa (p = 0,074).</p>`,
+ s:'Kết quả ADF cho thấy ICP là I(1), nhưng ý nghĩa kinh tế của ICP gợi ý thận trọng khi sai phân.'},
 {m:'sr',sd:'l',ch:2,v:'verdict',p:{},k:'2.6 · Cấu hình mô hình',h:'Vectơ (ΔEX, GDPG, ΔICP, ΔIM)',
  html:T`<p>Ba chuỗi I(1) được lấy sai phân, GDPG giữ nguyên mức, rồi ghép thành một vectơ bốn biến đưa vào VAR. Sau sai phân còn 51 quan sát; VAR(1) dùng 50 quan sát hiệu dụng với 4 phương trình và 20 tham số.</p><p>$$y_t=c+\Phi_1y_{t-1}+u_t,\qquad y_t=(\Delta EX_t,\ GDPG_t,\ \Delta ICP_t,\ \Delta IM_t)'$$</p>`,
  ref:['R3','R4'],s:'Bốn biến, mỗi biến một phương trình, mọi biến đều dừng.'},
@@ -694,7 +713,7 @@ const STEPS=[
  html:T`<p>Bậc p là số năm trễ mà mỗi phương trình được dùng. Thêm trễ làm mô hình khớp hơn, nhưng mỗi trễ thêm 16 hệ số trong khi chỉ có 50 quan sát. Các tiêu chí thông tin cân bằng hai điều đó: AIC, HQ và FPE đều nhỏ nhất ở p = 1; BIC phạt nặng hơn nên chọn p = 0.</p><p>Mô hình dùng p = 1 theo ba trong bốn tiêu chí; việc BIC chọn p = 0 cho thấy động học giữa các biến yếu.</p><p>$$\mathrm{AIC}(p)=\ln\det\hat\Sigma_p+\frac{2pm^2}{T},\qquad m=4$$</p>`,
  ref:['R4'],s:'Bậc 1 được ba trong bốn tiêu chí chọn; BIC chọn bậc 0.'},
 {m:'full',sd:'l',ch:3,v:'var1',p:{stage:'mat'},k:'3.2 · Ước lượng VAR(1)',h:'Ma trận hệ số VAR(1)',
- html:T`<p>Mỗi hàng là một phương trình, mỗi cột là một biến của năm trước. Màu cùng tông với màu nhấn là hệ số dương, màu còn lại là hệ số âm. Hai ô đáng chú ý: GDPG giảm 1,53 điểm phần trăm cho mỗi điểm ΔEX tăng năm trước (hệ số −1,53), và ΔICP phản ứng mạnh với tăng trưởng năm trước (hệ số +0,47).</p><p>R² chỉ từ 0,09 (ΔIM) đến 0,28 (ΔICP): mô hình giải thích được một phần nhỏ biến động, nên hợp để mô tả quan hệ hơn là dự báo chính xác.</p>`,
+ html:T`<p>Mỗi hàng là một phương trình, mỗi cột là một biến của năm trước. Hệ số dương và hệ số âm được tô hai màu khác nhau; màu càng đậm, độ lớn càng cao. Hai ô đáng chú ý: GDPG giảm 1,53 điểm phần trăm cho mỗi điểm ΔEX tăng năm trước (hệ số −1,53), và ΔICP phản ứng mạnh với tăng trưởng năm trước (hệ số +0,47).</p><p>R² chỉ từ 0,09 (ΔIM) đến 0,28 (ΔICP): mô hình giải thích được một phần nhỏ biến động, nên hợp để mô tả quan hệ hơn là dự báo chính xác.</p>`,
  ref:['R4'],s:'Mô hình giải thích 9–28% biến động trong mẫu, nên khả năng dự báo hạn chế.'},
 {m:'full',sd:'l',ch:3,v:'var1',p:{stage:'circ'},k:'3.3 · Ổn định',h:'Mọi giá trị riêng nằm trong vòng tròn đơn vị',
  html:T`<p>VAR ổn định khi mọi giá trị riêng của ma trận hệ số có mô-đun nhỏ hơn 1: cú sốc rồi sẽ tắt dần thay vì phình to. Bốn giá trị riêng ở đây có mô-đun lớn nhất là 0,61, tức nghiệm nhỏ nhất của đa thức đặc trưng có mô-đun 1,65, nằm ngoài vòng tròn đơn vị.</p><p>$$|\lambda_i(\Phi_1)|<1\ \Longleftrightarrow\ \det(I-\Phi_1z)\neq0\ \text{ với mọi }|z|\le1$$</p>`,
@@ -706,7 +725,7 @@ const STEPS=[
  html:T`<p>Với 12 kiểm định đồng thời, ngưỡng Bonferroni là 0,05/12 ≈ 0,0042 và chỉ GDPG → ΔICP (p = 0,001) còn ý nghĩa. Quan hệ này không ổn định theo thời gian: hệ số là +1,28 trong 1972–1982 (11 quan sát) nhưng −0,04 từ 1983 (p = 0,80). Với sai số chuẩn bền HC3, không quan hệ nào đạt mức 5% (GDPG → ΔICP: p = 0,062).</p><p>Ngoài ra, xuất khẩu ròng là một thành phần của GDP ($Y=C+I+G+X-M$), nên quan hệ EX → GDPG một phần là quan hệ kế toán, không hẳn là "xuất khẩu thúc đẩy tăng trưởng".</p>`,
  s:'Quan hệ tăng trưởng → lạm phát đến từ giai đoạn 1972–1982 và không còn từ 1983.'},
 {m:'bar',sd:'l',ch:4,v:'irf1',p:{band:false},k:'4.3 · Hàm phản ứng xung',h:'GDPG tăng tức thời, sau đó đảo chiều',
- html:T`<p>Hàm phản ứng xung (IRF) đo phản ứng của hệ khi một biến tăng bất ngờ một độ lệch chuẩn. Với cú sốc dương của ΔEX, tăng trưởng GDP tăng +0,88 điểm phần trăm ngay năm đó, đảo chiều −0,58 sau 1 năm và −0,41 sau 2 năm, rồi tắt dần về 0 trong năm thứ 3–4.</p><p>Đây là hiệu ứng ngắn hạn, không bền.</p>`,
+ html:T`<p>Hàm phản ứng xung (IRF) đo phản ứng của hệ khi một biến tăng bất ngờ một độ lệch chuẩn. Với cú sốc dương của ΔEX, tăng trưởng GDP cao hơn 0,88 điểm phần trăm ngay năm đó, đảo chiều −0,58 sau 1 năm và −0,41 sau 2 năm, rồi tắt dần về 0 trong năm thứ 3–4.</p><p>Đây là hiệu ứng ngắn hạn, không bền.</p>`,
  ref:['R3','R4'],s:'Cú sốc xuất khẩu có tác động tức thời lên tăng trưởng và tắt trong vài năm.'},
 {m:'bar',sd:'l',ch:4,v:'irf1',p:{band:true},k:'4.4 · Độ chắc chắn',h:'Khoảng tin cậy 95%: có ý nghĩa trong hai năm đầu',
  html:T`<p>Dải mờ là khoảng tin cậy 95% từ 5.000 lần bootstrap phần dư. Khoảng này không chứa 0 ở năm xảy ra cú sốc, +0,88 [0,11; 1,52], và một năm sau, −0,58 [−1,11; −0,09]. Từ năm thứ hai, −0,41 [−0,79; 0,02], hiệu ứng không còn khác 0 ở mức 5%.</p>`,
@@ -736,13 +755,13 @@ const STEPS=[
  html:T`<p>Dự báo từ quan sát 2021, dải mờ là ±1 sai số chuẩn: EX 11,39 → 11,82 → 12,03; IM 14,81 → 14,94 → 14,99; ICP 6,50 → 6,99 → 6,64; GDPG 2,32 → 1,57 → 1,90. Dải rộng cho thấy độ bất định lớn, nhất là với ICP và GDPG.</p>`,
  ref:['R4'],s:'Dự báo điểm thay đổi ít, độ bất định lớn.'},
 {m:'bar',sd:'l',ch:5,v:'fc',p:{actual:true},k:'5.5 · Thực tế',h:'Lạm phát 2022 cao hơn dự báo điểm',
- html:T`<p>Lạm phát CPI trung bình năm 2022 của Mỹ vào khoảng 8%, cao hơn dự báo điểm 6,5% gần 1,5 điểm phần trăm và chạm mép trên của dải ±1σ. Một mô hình ước lượng trên 1970–2021 không thể thấy trước cú sốc nguồn cung và chính sách sau đại dịch: VAR chỉ ngoại suy động học đã quan sát.</p>`,
+ html:T`<p>Lạm phát CPI trung bình năm 2022 của Mỹ vào khoảng 8%, cao hơn dự báo điểm 6,5% gần 1,5 điểm phần trăm nhưng còn nằm trong dải ±1σ, sát mép trên. Một mô hình ước lượng trên 1970–2021 không thể thấy trước cú sốc nguồn cung và chính sách sau đại dịch: VAR chỉ ngoại suy động học đã quan sát.</p>`,
  s:'Cú sốc ngoài mẫu làm dự báo lạm phát hụt gần 1,5 điểm phần trăm.'},
 {m:'full',sd:'r',ch:5,v:'oos',p:{},k:'5.6 · Ngoài mẫu',h:'VAR không dự báo tốt hơn trung bình lịch sử',
  html:T`<p>Mô hình được ước lượng trên 1971–2000, dự báo trước 1 năm, rồi mở rộng cửa sổ cho 21 năm 2001–2021 và so với trung bình lịch sử. Tỷ số RMSE là 0,99 (GDPG), 1,06 (ΔIM), 1,14 (ΔEX) và 1,42 (ΔICP); không chênh lệch nào có ý nghĩa thống kê (Diebold–Mariano, p từ 0,15 đến 0,94). Cùng với R² trong mẫu chỉ 0,09–0,28, VAR này hợp để mô tả động học hơn là dự báo.</p><p>$$\text{tỷ số}=\frac{\mathrm{RMSE}_{VAR}}{\mathrm{RMSE}_{\text{trung bình lịch sử}}},\quad <1\Rightarrow \text{VAR tốt hơn}$$</p>`,
  s:'Ngoài mẫu, VAR không tốt hơn một mốc so sánh đơn giản.'},
 {m:'end',sd:'l',ch:6,v:'final',p:{},k:'Kết luận',h:'Kết luận',
- html:T`<p>VAR(1) trên dữ liệu Mỹ 1970–2021 ổn định và mô tả được tương tác ngắn hạn: cú sốc xuất khẩu làm tăng trưởng tăng 0,88 điểm trong năm đầu rồi đảo chiều, và mọi cú sốc tắt trong vài năm. Quan hệ mạnh nhất, tăng trưởng → lạm phát, tập trung ở 1972–1982 và không còn từ 1983.</p><p>Mô hình không xác định được chiều dẫn dắt giữa xuất khẩu và nhập khẩu, không dự báo tốt hơn trung bình lịch sử và chưa loại trừ quan hệ dài hạn EX–IM. Kết quả là quan hệ thống kê, không phải nhân quả, và không phải khuyến nghị đầu tư.</p>`,
+ html:T`<p>VAR(1) trên dữ liệu Mỹ 1970–2021 ổn định và mô tả được tương tác ngắn hạn: cú sốc xuất khẩu đi kèm tăng trưởng cao hơn 0,88 điểm trong năm đầu rồi đảo chiều, và mọi cú sốc tắt trong vài năm. Quan hệ mạnh nhất, tăng trưởng → lạm phát, tập trung ở 1972–1982 và không còn từ 1983.</p><p>Mô hình không xác định được chiều dẫn dắt giữa xuất khẩu và nhập khẩu, không dự báo tốt hơn trung bình lịch sử và chưa loại trừ quan hệ dài hạn EX–IM. Kết quả là quan hệ thống kê, không phải nhân quả, và không phải khuyến nghị đầu tư.</p>`,
  s:'VAR mô tả tốt động học ngắn hạn; nó chưa phải công cụ dự báo đáng tin cho dữ liệu này.'}
 ];
 
@@ -759,13 +778,13 @@ const REFS_EN=[
  null,null,null,null,null,null,null,null];
 const EN=[
 {k:'1.1 · Data',h:'Four series, 52 years',
- html:T_`<p>The study uses annual World Bank data for 1970–2021 (52 observations): exports EX and imports IM as % of GDP, consumer-price inflation ICP and GDP growth (GDPG) in % per year.</p><p>There are two groups: EX and IM climb from about 5% to 12–17% of GDP, while ICP and GDPG fluctuate around a level.</p>`,
+ html:T_`<p>Drawn on one time axis, the four series fall into two groups. EX and IM climb from about 5% to 12–17% of GDP, while ICP and GDPG fluctuate around a level.</p>`,
  s:'Two series trend up, two fluctuate around a level. This difference decides how they are treated in the next chapter.'},
 {k:'1.2 · Inflation',h:'Inflation changes regime',
  html:T_`<p>The 1973 energy crisis pushed inflation to 11.05% in 1974 and a peak of 13.55% in 1980. From the mid-1980s it settled around 2–5%, turned negative (−0.36%) in 2009, then jumped to 4.70% in 2021 as the economy reopened after the pandemic.</p><p>The "normal inflation rate" of the US is not fixed but changes by period. That makes the tests in later chapters harder to read.</p>`,
  s:'Inflation changes regime around 1973–1982, so one average over all 52 years hides the differences between periods.'},
 {k:'1.3 · Descriptive statistics',h:'Mean, median and volatility',
- html:T_`<p>Each row is a series: the thin bar runs from the smallest to the largest value, the thick bar is ±1 standard deviation. For EX, IM and GDPG the mean (filled dot) almost coincides with the median (hollow dot). ICP is different: mean 3.96% but median only 3.18%, because the high-inflation years pull the mean up by about 0.77 percentage points.</p><p>Standard deviations: EX 2.12; IM 3.32; ICP 2.87; GDPG 2.14.</p>`,
+ html:T_`<p>Each row is a series: the thin bar runs from the smallest to the largest value, the thick bar is ±1 standard deviation. For EX, IM and GDPG the mean (filled dot) almost coincides with the median (hollow dot). ICP is different: mean 3.96% but median only 3.18%, because the high-inflation years pull the mean up by about 0.77 percentage points.</p><p>Standard deviations: EX 2.12; IM 3.32; ICP 2.87; GDPG 2.13.</p>`,
  s:'The distribution of ICP is right-skewed. The median describes a typical year better than the mean.'},
 {k:'2.1 · Unit root',h:'ADF: three series have a unit root',
  html:T_`<p>A stationary series fluctuates around a fixed level; a series with a unit root does not. The null hypothesis of the ADF test is a unit root, rejected when the p-value is below 5%.</p><p>Results (with a constant, lags chosen by BIC): EX p = 0.283, IM p = 0.312, ICP p = 0.145: none rejected, so non-stationary. GDPG has p near 0 and is stationary in levels. KPSS, whose null is stationarity, gives the same conclusion. With a trend added, the ADF result for EX depends on the lag length (p from below 0.001 to 0.52).</p><p>$$\Delta y_t=\alpha+\gamma y_{t-1}+\sum_{i=1}^{k}\delta_i\Delta y_{t-i}+\varepsilon_t,\qquad H_0:\gamma=0$$</p>`,
@@ -780,8 +799,8 @@ const EN=[
  html:T_`<p>Same data, but now plotting the yearly change: the moving average sits around 0 and most of the series lies inside a ±2 standard deviation band. The series now fluctuates around a fixed level.</p>`,
  s:'After differencing, the mean is stable around 0: the series is stationary.'},
 {k:'2.5 · A caveat',h:'For inflation, more caution',
- html:T_`<p>ICP is a rate (% price change), so in theory it is unlikely to have a true unit root; ADF does not reject partly because the sample has only 52 years and partly because of the 1973–1982 regime change. Differencing ICP turns it into "acceleration of inflation", which is harder to interpret than the level and risks over-differencing.</p><p>The main model uses ΔICP following the ADF result. With ICP in levels, GDPG → inflation remains significant (p = 0.006) while IM → EX does not (p = 0.074).</p>`,
- s:'ADF says I(1), but the economic meaning of ICP suggests caution when differencing.'},
+ html:T_`<p>ICP is a rate (% price change), so in theory it is unlikely to have a true unit root; ADF does not reject partly because the sample has only 52 years and partly because of the 1973–1982 regime change. Differencing ICP turns it into "acceleration of inflation", which is harder to interpret than the level and risks over-differencing.</p><p>The main model uses ΔICP following the ADF result. With ICP in levels, GDPG → inflation remains significant (p = 0.005) while IM → EX does not (p = 0.074).</p>`,
+ s:'ADF results indicate that ICP is I(1), but the economic meaning of ICP suggests caution when differencing.'},
 {k:'2.6 · Model setup',h:'The vector (ΔEX, GDPG, ΔICP, ΔIM)',
  html:T_`<p>The three I(1) series are differenced, GDPG stays in levels, and the four are stacked into one vector for the VAR. After differencing 51 observations remain; VAR(1) uses 50 effective observations with 4 equations and 20 parameters.</p><p>$$y_t=c+\Phi_1y_{t-1}+u_t,\qquad y_t=(\Delta EX_t,\ GDPG_t,\ \Delta ICP_t,\ \Delta IM_t)'$$</p>`,
  s:'Four variables, one equation each, all stationary.'},
@@ -789,7 +808,7 @@ const EN=[
  html:T_`<p>The order p is the number of lagged years each equation may use. More lags fit better, but each extra lag adds 16 coefficients while there are only 50 observations. Information criteria balance the two: AIC, HQ and FPE are all smallest at p = 1; BIC penalises more heavily and picks p = 0.</p><p>The model uses p = 1, chosen by three of four criteria; BIC picking p = 0 signals that the dynamics are weak.</p><p>$$\mathrm{AIC}(p)=\ln\det\hat\Sigma_p+\frac{2pm^2}{T},\qquad m=4$$</p>`,
  s:'Three of four criteria choose order 1; BIC chooses 0.'},
 {k:'3.2 · Estimating VAR(1)',h:'VAR(1) coefficient matrix',
- html:T_`<p>Each row is an equation, each column a variable of the previous year. Cells in the accent colour are positive coefficients, the other colour negative ones. Two cells stand out: GDPG falls by 1.53 percentage points for each point ΔEX rose last year (coefficient −1.53), and ΔICP reacts strongly to last year's growth (coefficient +0.47).</p><p>R² ranges only from 0.09 (ΔIM) to 0.28 (ΔICP): the model explains a small part of the variation, so it suits describing relations better than precise forecasting.</p>`,
+ html:T_`<p>Each row is an equation, each column a variable of the previous year. Positive and negative coefficients have different colours; the deeper the colour, the larger the magnitude. Two cells stand out: GDPG falls by 1.53 percentage points for each point ΔEX rose last year (coefficient −1.53), and ΔICP reacts strongly to last year's growth (coefficient +0.47).</p><p>R² ranges only from 0.09 (ΔIM) to 0.28 (ΔICP): the model explains a small part of the variation, so it suits describing relations better than precise forecasting.</p>`,
  s:'The model explains 9–28% of in-sample variation, so its forecasting power is limited.'},
 {k:'3.3 · Stability',h:'All eigenvalues lie inside the unit circle',
  html:T_`<p>A VAR is stable when every eigenvalue of the coefficient matrix has modulus below 1: a shock fades instead of blowing up. The four eigenvalues here have a largest modulus of 0.61, so the smallest root of the characteristic polynomial has modulus 1.65, outside the unit circle.</p><p>$$|\lambda_i(\Phi_1)|<1\ \Longleftrightarrow\ \det(I-\Phi_1z)\neq0\ \text{ for all }|z|\le1$$</p>`,
@@ -801,7 +820,7 @@ const EN=[
  html:T_`<p>With 12 simultaneous tests the Bonferroni threshold is 0.05/12 ≈ 0.0042 and only GDPG → ΔICP (p = 0.001) remains significant. That link is not stable over time: its coefficient is +1.28 in 1972–1982 (11 observations) but −0.04 from 1983 (p = 0.80). With HC3 robust standard errors no link reaches 5% (GDPG → ΔICP: p = 0.062).</p><p>In addition, net exports are a component of GDP ($Y=C+I+G+X-M$), so the EX → GDPG relation is partly an accounting identity, not necessarily "exports drive growth".</p>`,
  s:'The growth → inflation link comes from 1972–1982 and is absent from 1983.'},
 {k:'4.3 · Impulse response',h:'GDPG rises on impact, then reverses',
- html:T_`<p>The impulse response function (IRF) measures how the system responds when one variable is unexpectedly one standard deviation higher. After a positive ΔEX shock, GDP growth rises +0.88 percentage points in the same year, reverses to −0.58 after 1 year and −0.41 after 2 years, then fades to 0 in years 3–4.</p><p>This is a short-run effect, not a lasting one.</p>`,
+ html:T_`<p>The impulse response function (IRF) measures how the system responds when one variable is unexpectedly one standard deviation higher. After a positive ΔEX shock, GDP growth is 0.88 percentage points higher in the same year, reverses to −0.58 after 1 year and −0.41 after 2 years, then fades to 0 in years 3–4.</p><p>This is a short-run effect, not a lasting one.</p>`,
  s:'An export shock has an immediate effect on growth, but it lasts only a few years.'},
 {k:'4.4 · Certainty',h:'95% confidence band: significant in the first two years',
  html:T_`<p>The shaded band is the 95% confidence interval from 5,000 residual bootstrap draws. It excludes 0 on impact, +0.88 [0.11; 1.52], and one year later, −0.58 [−1.11; −0.09]. From year two, −0.41 [−0.79; 0.02], the effect is no longer different from 0 at 5%.</p>`,
@@ -831,13 +850,13 @@ const EN=[
  html:T_`<p>Forecasts from the 2021 observation, the shaded band is ±1 standard error: EX 11.39 → 11.82 → 12.03; IM 14.81 → 14.94 → 14.99; ICP 6.50 → 6.99 → 6.64; GDPG 2.32 → 1.57 → 1.90. The wide band shows great uncertainty, especially for ICP and GDPG.</p>`,
  s:'Point forecasts change little; uncertainty is large.'},
 {k:'5.5 · Reality',h:'2022 inflation was above the point forecast',
- html:T_`<p>US average CPI inflation in 2022 was around 8%, almost 1.5 percentage points above the 6.5% point forecast and touching the upper edge of the ±1σ band. A model estimated on 1970–2021 cannot foresee the post-pandemic supply and policy shocks: a VAR only extrapolates the dynamics it has observed.</p>`,
+ html:T_`<p>US average CPI inflation in 2022 was around 8%, almost 1.5 percentage points above the 6.5% point forecast but still inside the ±1σ band, close to its upper edge. A model estimated on 1970–2021 cannot foresee the post-pandemic supply and policy shocks: a VAR only extrapolates the dynamics it has observed.</p>`,
  s:'An out-of-sample shock made the inflation forecast miss by almost 1.5 percentage points.'},
 {k:'5.6 · Out of sample',h:'The VAR does not beat the historical mean',
  html:T_`<p>The model is estimated on 1971–2000, forecasts one year ahead, and the window expands over 21 years, 2001–2021; the benchmark is the historical mean. The RMSE ratios are 0.99 (GDPG), 1.06 (ΔIM), 1.14 (ΔEX) and 1.42 (ΔICP); none of the differences is statistically significant (Diebold–Mariano p from 0.15 to 0.94). Together with an in-sample R² of only 0.09–0.28, this VAR suits describing dynamics better than forecasting.</p><p>$$\text{ratio}=\frac{\mathrm{RMSE}_{VAR}}{\mathrm{RMSE}_{\text{historical mean}}},\quad <1\Rightarrow \text{VAR better}$$</p>`,
  s:'Out of sample, the VAR cannot beat a simple benchmark.'},
 {k:'Conclusion',h:'Conclusion',
- html:T_`<p>The VAR(1) on US data for 1970–2021 is stable and describes short-run interactions: an export shock raises growth by 0.88 points in the first year and then reverses, and every shock dies out within a few years. The strongest link, growth → inflation, is concentrated in 1972–1982 and absent from 1983.</p><p>The model cannot establish which of exports and imports leads, does not forecast better than the historical mean and does not rule out a long-run EX–IM relation. The results are statistical associations, not causal effects, and not investment advice.</p>`,
+ html:T_`<p>The VAR(1) on US data for 1970–2021 is stable and describes short-run interactions: an export shock goes with growth 0.88 points higher in the first year, which then reverses, and every shock dies out within a few years. The strongest link, growth → inflation, is concentrated in 1972–1982 and absent from 1983.</p><p>The model cannot establish which of exports and imports leads, does not forecast better than the historical mean and does not rule out a long-run EX–IM relation. The results are statistical associations, not causal effects, and not investment advice.</p>`,
  s:'The VAR describes short-run dynamics well; it is not yet a reliable forecasting tool for this data.'}
 ];
 const FIN_VI=[['I(1) · I(1) · I(1) · I(0)','EX, IM, ICP cần lấy sai phân; GDPG đã dừng ở mức','--a'],['VAR(1) · 50 quan sát','AIC, HQ, FPE chọn p = 1; mô-đun giá trị riêng lớn nhất 0,61','--sGDPG'],['+1,28 → −0,04','hệ số GDPG → ΔICP: 1972–1982 so với từ 1983; quan hệ không ổn định','--sIM'],['69% → 0,5% → 30%','ΔIM do ΔEX ở h = 10 tuỳ thứ tự: Cholesky, đảo thứ tự, tổng quát','--sICP'],['White p = 0,022','phương sai sai số thay đổi; không bác bỏ tự tương quan và phân phối chuẩn','--b'],['0,99 – 1,42','tỷ số RMSE ngoài mẫu so với trung bình lịch sử: không tốt hơn','--sEX']];
@@ -882,7 +901,7 @@ const NEWS=[
  s:'A VAR treats all four variables as endogenous and lets the data decide how they relate.'}],
 /*5*/[{m:'sl',sd:'l',ch:0,v:'varform',p:{p:3},mini:['lvl',[]],
  k:'Mở đầu · VAR để làm gì',h:'Bốn mục đích, một điều kiện: chuỗi phải dừng',
- html:T`<p>VAR được dùng để: (1) xây mô hình dự báo mà không cần lý thuyết ràng buộc trước; (2) xem ảnh hưởng động của một cú sốc lên các biến khác; (3) đánh giá một cú sốc đóng góp bao nhiêu vào dao động của từng biến; (4) làm cơ sở cho kiểm định nhân quả Granger. Số hệ số tăng nhanh theo độ trễ: hình bên minh họa p = 3.</p><p>Điều kiện nền là các chuỗi phải dừng. Chuỗi gốc thường không dừng, nên ta lấy sai phân bậc 1, hoặc lấy logarit tự nhiên để giảm biến động rồi sai phân (dln). Mỗi phương trình có $mp+1$ hệ số, cả hệ có:</p><p>$$m\,(mp+1)=4\,(4p+1)$$</p>`,
+ html:T`<p>VAR được dùng để: (1) xây mô hình dự báo mà không cần lý thuyết ràng buộc trước; (2) xem ảnh hưởng động của một cú sốc lên các biến khác; (3) đánh giá một cú sốc đóng góp bao nhiêu vào dao động của từng biến; (4) làm cơ sở cho kiểm định nhân quả Granger. Số hệ số tăng nhanh theo độ trễ: hình bên minh họa p = 3.</p><p>Điều kiện nền là các chuỗi phải dừng. Chuỗi gốc thường không dừng, nên cần lấy sai phân bậc 1, hoặc lấy logarit tự nhiên để giảm biến động rồi sai phân (dln). Mỗi phương trình có $mp+1$ hệ số, cả hệ có:</p><p>$$m\,(mp+1)=4\,(4p+1)$$</p>`,
  s:'VAR cho ra dự báo, cú sốc, phân rã và nhân quả, nhưng chỉ với chuỗi dừng và một số hệ số chấp nhận được.'},
  {k:'Intro · What VAR is for',h:'Four purposes, one condition: stationary series',
  html:T_`<p>A VAR is used to: (1) build forecasting models without a prior theory; (2) see the dynamic effect of one shock on the other variables; (3) assess how much a shock contributes to the fluctuation of each variable; (4) give the basis for Granger causality tests. The number of coefficients grows quickly with the lag order; the figure shows p = 3.</p><p>The basic condition is that the series are stationary. Raw series usually are not, so we take first differences, or the natural log to damp volatility and then differences (dln). Each equation has $mp+1$ coefficients, and the whole system has:</p><p>$$m\,(mp+1)=4\,(4p+1)$$</p>`,
@@ -959,9 +978,9 @@ const SPV={0:{pose:'all'},1:{pose:'all',focus:'ICP',bands:1,marks:1},5:{pose:'on
 const MINI={2:['lvl',[]],3:['lvl',['EX','IM','ICP']],4:['lvl',['EX','IM','ICP']],8:['d1',[]],9:['d1',[]],10:['d1',[]],11:['d1',[]],12:['d1',[]],13:['d1',[]],14:['d1',['EX','GDPG']],15:['d1',['EX','GDPG']],16:['d1',[]],17:['d1',['EX','IM']],18:['d1',['EX','IM']],19:['d1',['EX','IM']],20:['d1',[]],21:['lvl',['EX','IM']],22:['lvl',['EX','IM']],23:['lvl',[]],24:['lvl',[]],25:['d1',['EX','GDPG']]};
 STEPS.forEach((s,k)=>{if([0,1,5,6,7].includes(OLD[k]))s.v='spine'});
 function spParams(i){const s=STEPS[i],o=OLD[i];if(o>=0&&SPV[o])return SPV[o];if(s.m==='end')return{pose:'mini',hide:1};const m=s.mini||(o>=0&&MINI[o])||['d1',[]];return{pose:'mini',mode:m[0],hl:m[1]}}
-function dropView(){if(curLay){const old=curLay,ov=curView;old.style.opacity=0;old.style.transform='scale(.97)';setTimeout(()=>{ov&&ov.destroy&&ov.destroy();old.remove()},700);curLay=null;curView=null;curKey=null}}
+function dropView(){if(curLay){const old=curLay,ov=curView;old.style.transition='opacity .12s linear';old.style.opacity=0;old.style.transform='scale(.97)';setTimeout(()=>{ov&&ov.destroy&&ov.destroy();old.remove()},700);curLay=null;curView=null;curKey=null}}
 function swapTo(s,i){if(s.v==='spine'){dropView();$('#fig').textContent=tt('Hình ','Figure ')+String(i+1).padStart(2,'0')+' · '+TXT(i).k;return}const key=s.v+'|'+s.m+'|'+(s.sd||'l')+'|'+innerWidth+'x'+innerHeight+'|'+(isDark()?1:0)+'|'+LANG;
- if(curKey!==key){const old=curLay,oldView=curView;if(old){old.style.opacity=0;old.style.transform='scale(.97)';setTimeout(()=>{oldView&&oldView.destroy&&oldView.destroy();old.remove()},700)}
+ if(curKey!==key){const old=curLay,oldView=curView;if(old){old.style.transition='opacity .12s linear';old.style.opacity=0;old.style.transform='scale(.97)';setTimeout(()=>{oldView&&oldView.destroy&&oldView.destroy();old.remove()},700)}
   {const g=geom(s.m==='end'?'full':s.m,s.sd||'l');layout({w:g.w,h:g.h-STRIP()})}const fn=V[s.v],dom=fn.dom;let lay;
   if(dom){lay=document.createElement('div');lay.className='lay d3'}else{lay=document.createElementNS(NS,'svg');lay.setAttribute('viewBox','0 0 '+W+' '+H);lay.setAttribute('preserveAspectRatio','xMidYMid meet');lay.setAttribute('class','lay')}
   lay.style.opacity=0;lay.style.transform='scale(1.03)';VIEWBOX.appendChild(lay);LAY=lay;curView=fn(s.p||{},lay);curLay=lay;curKey=key;
@@ -974,7 +993,7 @@ function activate(i){if(i===active)return;active=i;const s=STEPS[i];stepEls.forE
  const gg=geom(s.m==='end'?'full':s.m,s.sd||'l');document.body.style.setProperty('--strip',(s.v==='spine'||s.m==='end'?0:STRIP())+'px');spSet(spParams(i),gg,false);
  if(s.m!=='end')swapTo(s,i);else dropView()}
 const goTo=(i,b)=>{i=clamp(i,0,STEPS.length-1);stepEls[i].scrollIntoView({behavior:b||(RM?'auto':'smooth'),block:'center'})};
-let io=null;function observe(){io&&io.disconnect();const mb=mobile();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){clearTimeout(observe.t);const i=+e.target.dataset.i;observe.t=setTimeout(()=>activate(i),140)}}),{rootMargin:mb?'-58% 0px -38% 0px':'-45% 0px -50% 0px'});stepEls.forEach(e=>io.observe(e))}
+let io=null;function observe(){io&&io.disconnect();const mb=mobile();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){clearTimeout(observe.t);const i=+e.target.dataset.i;observe.t=setTimeout(()=>activate(i),50)}}),{rootMargin:mb?'-58% 0px -38% 0px':'-45% 0px -50% 0px'});stepEls.forEach(e=>io.observe(e))}
 const MAP=[[0,'Mở đầu','Intro'],[NEWIDX.n6,'Dữ liệu','Data'],[NEWIDX.o3,'Tính dừng','Stationarity'],[NEWIDX.n7,'Mô hình VAR','VAR model'],[NEWIDX.o12,'Quan hệ và cú sốc','Relations and shocks'],[NEWIDX.o20,'Kiểm định','Diagnostics'],[NEWIDX.o23,'Dự báo','Forecast']];
 function buildSteps(){const col=$('#col');col.innerHTML='';stepEls=[];
  STEPS.forEach((s,i)=>{const t=TXT(i),d=document.createElement('article');d.className='step';d.dataset.i=i;d.dataset.m=s.m;d.dataset.s=s.sd||'l';d.id='s'+(i+1);
@@ -1010,4 +1029,12 @@ function build(){
 
 build();
 </script>
-</body></html>
+<script>(function(){var n=document.querySelector('body>.nav'),l=document.querySelector('header.top #lg'),t=document.querySelector('header.top #th');if(!n||!l)return;var b=l.compareDocumentPosition(t)&4?l:t;b.parentNode.insertBefore(n,b)})();</script><script id="fitmath">(function(){
+function fit(){document.querySelectorAll('.katex-display').forEach(function(d){var p=d.parentElement,k=d.querySelector('.katex-html');if(!k||!d.offsetParent)return;d.style.fontSize='';
+ var f=parseFloat(getComputedStyle(d).fontSize),n=0;function over(){return Math.max(d.scrollWidth-d.clientWidth,p&&getComputedStyle(p).overflowX!=='visible'?p.scrollWidth-p.clientWidth:0,k.scrollWidth-d.clientWidth)>1}
+ while(over()&&n++<16&&f>8){f*=.95;d.style.fontSize=f+'px'}})}
+var t;function go(){clearTimeout(t);t=setTimeout(fit,120)}
+addEventListener('load',go);addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go);
+new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('click',go);go()})();</script><script id="homelink">(function(){var b=document.querySelector('header .brand,.bar .brand');if(!b)return;function go(e){if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();location.href='../index.html'}
+b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script></body></html>
