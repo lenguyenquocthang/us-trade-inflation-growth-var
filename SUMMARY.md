@@ -4,7 +4,7 @@
 
 **Data and method.** World Bank annual series, 1970–2021; VAR(1) on (ΔEX, GDPG, ΔICP, ΔIM), 50 effective observations; 95% bands from 5,000 residual bootstrap draws.
 
-**Finding 1.** A one-standard-deviation export shock goes with GDP growth 0.88 pp higher in the same year and 0.58 pp lower a year later; the effect then fades.
+**Finding 1.** After a one-standard-deviation export shock, GDP growth is 0.88 pp higher in the same year and 0.58 pp lower a year later; the effect then fades.
 
 **Finding 2.** The strongest Granger link, growth → inflation, comes from 1972–1982 (coefficient +1.28) and is absent from 1983 (−0.04, p = 0.80). With HC3 standard errors no link is significant at 5%.
 

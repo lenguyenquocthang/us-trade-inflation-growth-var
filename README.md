@@ -32,11 +32,11 @@ Small sample (50 observations, 20 coefficients) spanning regime changes; the 198
 | `presentation/` | Scroll presentation (VI/EN, light/dark) |
 | `report/` | Research report (VI/EN) |
 | `data/` | The four series and variable definitions |
-| `reestimation/` | Python code, results (JSON) and figure |
+| `code/` | Python code, results (JSON) and figure |
 | `SUMMARY.md` | One-page summary |
 
 ```bash
-cd reestimation && pip install -r requirements.txt
+cd code && pip install -r requirements.txt
 python run.py
 python make_figures.py
 ```
