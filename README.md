@@ -2,7 +2,7 @@
 
 A vector autoregression for **US exports, imports, CPI inflation and GDP growth (annual, 1970–2021, World Bank)**, with robustness checks by period, variable ordering and out-of-sample forecasting. Part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio).
 
-**Pages:** [Landing](https://lenguyenquocthang.github.io/us-trade-inflation-growth-var/) · [Scroll presentation](https://lenguyenquocthang.github.io/us-trade-inflation-growth-var/presentation/) · [Research report](https://lenguyenquocthang.github.io/us-trade-inflation-growth-var/report/)
+**Pages:** [Landing](https://lenguyenquocthang.github.io/us-trade-inflation-growth-var/) · [Presentation](https://lenguyenquocthang.github.io/us-trade-inflation-growth-var/presentation/) · [Research report](https://lenguyenquocthang.github.io/us-trade-inflation-growth-var/report/)
 
 ## Model
 
@@ -29,7 +29,7 @@ Small sample (50 observations, 20 coefficients) spanning regime changes; the 198
 
 | Path | Content |
 |---|---|
-| `presentation/` | Scroll presentation (VI/EN, light/dark) |
+| `presentation/` | Presentation (Vietnamese/English) |
 | `report/` | Research report (VI/EN) |
 | `data/` | The four series and variable definitions |
 | `code/` | Python code, results (JSON) and figure |
