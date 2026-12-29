@@ -202,7 +202,12 @@ html body header.top .nav button{width:24px;height:24px;line-height:1;padding:0}
 @media(max-width:900px){html body .nav{display:none}}
 
 @media(min-width:901px){html body #spine{transition:left .4s var(--ease),width .4s var(--ease),opacity .4s}}
-</style></head>
+</style><style id="layout-guard">h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}html body .nw{display:inline;white-space:nowrap;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
+html body #refs{position:relative;z-index:12;box-sizing:border-box;width:auto;max-width:none;min-height:100vh;margin:0;padding:calc(var(--hh) + 48px) max(24px,7vw) 80px;background:var(--bg)}
+html body #refs ol{max-width:none}html body #refs a{white-space:nowrap}
+@media(min-width:1000px){html body #refs ol{columns:2;column-gap:clamp(44px,5vw,100px)}html body #refs li{break-inside:avoid;margin:0 0 10px;line-height:1.55}}
+body.inrefs :is(#stage,.stage,#pan,#ov,#dots,#ctl){opacity:0!important;pointer-events:none!important;transition:opacity .35s!important}
+html body #refs{border-top:3px solid var(--ink)}html body #refs h2{margin:0 0 20px}</style><style id="layout-guard">html body h1{line-height:1.19!important}</style></head>
 <body data-m="full" data-s="l">
 <header class="top"><span class="brand" data-k="brand"></span><span id="pills"></span><button class="pill lg" id="lg" aria-label="Language"><span data-l="vi">VI</span><span data-l="en">EN</span></button><button class="pill" id="th" data-k="th"></button></header>
 <div id="bar"></div>
@@ -290,7 +295,7 @@ function geom(m,sd){const vw=innerWidth,vh=innerHeight;
  else if(m==='sr'){sl=vw*.4+6;sr=14;st=12;sb=14}
  else if(m==='bar'){sl=14;sr=14;st=12;sb=vh*.33}
  else if(m==='full'){if(sd==='r')vr=Math.min(480,vw*.37);else vl=Math.min(480,vw*.37)}
- return{w:vw-sl-sr-vl-vr,h:vh-HH-st-sb}}
+ return{w:document.documentElement.clientWidth-sl-sr-vl-vr,h:vh-HH-st-sb}}
 function layout(g){VW=Math.max(260,g.w);VH=Math.max(220,g.h);
  if(VW<520){W=640;H=clamp(Math.round(640*VH/VW),440,900);FS=clamp(11.5/(11*VW/W),1,1.6);return}
  const a=VW/VH;W=a>1.2?1000:640;H=clamp(Math.round(W/a),300,1000);FS=clamp(12/(11*VW/W),.85,1.75)}
@@ -484,10 +489,10 @@ V.verdict=function(){const keys=['EX','IM','ICP','GDPG'],I={EX:'I(1)',IM:'I(1)',
  return{set(){},destroy(){A.stop()}}};
 /* ================= 6. chọn bậc ================= */
 V.crit=function(){const C=[['AIC',DAT.crit.aic,1],['HQ',DAT.crit.hqic,1],['FPE',DAT.fpe,1],['BIC',DAT.crit.bic,0]],n=4,gap=fs(16),pw=(W-60-gap*(n-1))/n,top=64,bot=H-66,A=mkA();
- C.forEach((c,i)=>{const x0=30+i*(pw+gap),v=c[1],mn=Math.min(...v),mx=Math.max(...v),X=k=>x0+16+k/6*(pw-32),Y=u=>bot-(u-mn)/(mx-mn)*(bot-top-fs(30));const g=S('g',{});
-  S('rect',{x:x0,y:top-fs(30),width:pw,height:bot-top+fs(58),fill:'none',stroke:css('--line'),rx:6},g);S('text',{x:x0+12,y:top-fs(10),'font-size':fs(15),'font-weight':700,fill:css('--ink')},g,c[0]);
+ C.forEach((c,i)=>{const x0=30+i*(pw+gap),v=c[1],mn=Math.min(...v),mx=Math.max(...v),X=k=>x0+16+k/6*(pw-32),Y=u=>bot-fs(8)-(u-mn)/(mx-mn)*(bot-top-fs(38));const g=S('g',{});
+  S('rect',{x:x0,y:top-fs(30),width:pw,height:bot-top+fs(64),fill:'none',stroke:css('--line'),rx:6},g);S('text',{x:x0+12,y:top-fs(10),'font-size':fs(15),'font-weight':700,fill:css('--ink')},g,c[0]);
   const hl=S('rect',{x:X(c[2])-fs(14),y:top-fs(18),width:fs(28),height:bot-top+fs(32),fill:css('--a'),opacity:.1,rx:4},g);
-  for(let k=0;k<=6;k++)S('text',{x:X(k),y:bot+fs(16),'text-anchor':'middle','font-size':fs(11),fill:css('--mut')},g,String(k));
+  for(let k=0;k<=6;k++)S('text',{x:X(k),y:bot+fs(21),'text-anchor':'middle','font-size':fs(12),fill:css('--mut')},g,String(k));
   const p=S('path',{d:pathOf(v.map((u,k)=>[X(k),Y(u)])),fill:'none',stroke:css('--a'),'stroke-width':fs(2.5),'stroke-linejoin':'round'},g);drawIn(p,1100,i*160);
   v.forEach((u,k)=>{const best=u===mn;const d=S('circle',{cx:X(k),cy:Y(u),r:best?fs(7):fs(3.5),fill:best?css('--b'):css('--a'),'data-tip':c[0]+tt(' (độ trễ ',' (lag ')+k+') = '+fv(u,3)},g);fadeIn(d,300,700+k*90+i*160)});
   const bi=v.indexOf(mn);S('text',{x:X(6),y:top-fs(10),'text-anchor':'end','font-size':fs(13),'font-weight':700,fill:css('--b')},g,'p* = '+bi);fadeIn(g,400,i*120)});
@@ -559,7 +564,7 @@ V.coint=function(){const root=LAY,A=mkA(),g1=S('g',{}),g2=S('g',{opacity:0});LAY
  S('text',{x:(l+r)/2,y:H-20,'text-anchor':'middle','font-size':fs(11),fill:css('--mut')},g2,'Thống kê vết Johansen cho H₀: r = 0');
  const tb=T.map((t,i)=>{const y=90+i*((H-170)/2),h=(H-170)/2*.62,ok=t[1]>15.4943,c=ok?css('--ok'):css('--bad');if(W<800)S('text',{x:l,y:y-fs(6),'font-size':fs(11.5),fill:css('--ink')},g2,t[0]);else S('text',{x:l-12,y:y+h/2+5,'text-anchor':'end','font-size':fs(12.5),fill:css('--ink')},g2,t[0]);const b=S('rect',{x:l,y,height:h,width:0,fill:c,rx:3,opacity:.88},g2),tx=S('text',{y:y+h/2+5,'font-size':fs(15),'font-weight':700,fill:c,'paint-order':'stroke',stroke:css('--paper'),'stroke-width':fs(4.5),'stroke-linejoin':'round'},g2,fv(t[1],2)+'  → '+t[2]);return{b,tx,v:t[1]}});
  LAY=root;let m=0,done=false;
- return{set(q){const m0=m,m1=q.mode==='trace'?1:0;A.go(900,t=>{m=lerp(m0,m1,t);g1.setAttribute('opacity',1-m);g2.setAttribute('opacity',m);if(m1&&!done&&t>.4){done=true;setTimeout(()=>anim(900,k=>tb.forEach(o=>{o.b.setAttribute('width',(Xv(o.v)-l)*k);o.tx.setAttribute('x',Xv(o.v*k)+10)})),50)}})},destroy(){A.stop()}}};
+ return{set(q){const m0=m,m1=q.mode==='trace'?1:0;A.go(900,t=>{m=lerp(m0,m1,t);g1.setAttribute('opacity',1-m);g2.setAttribute('opacity',m);if(m1&&!done&&t>.4){done=true;setTimeout(()=>anim(900,k=>tb.forEach(o=>{o.b.setAttribute('width',Math.max(0,(Xv(o.v)-l)*k));o.tx.setAttribute('x',Xv(o.v*k)+10)})),50)}})},destroy(){A.stop()}}};
 /* ================= 14. dự báo ================= */
 V.fc=function(){const root=LAY,keys=['EX','IM','ICP','GDPG'],n=4,gap=fs(14),nr=W<800,cols=nr?2:4,pw=(W-40-gap*(cols-1))/cols,ph=nr?(H-52-gap*2)/2:H-120,A=mkA(),from=2008;
  keys.forEach((k,i)=>{const cc=i%cols,rr=Math.floor(i/cols),x0=20+cc*(pw+gap),top=(nr?58:70)+rr*(ph+gap+fs(14)),bot=top+ph-fs(30),hist=YR.map((y,j)=>[y,SER[k][j]]).filter(p=>p[0]>=from),F=DAT.fc[k],sd=DAT.fcsd[k],isD=k==='GDPG',all=hist.map(p=>p[1]).concat(F.map((v,h)=>v+1*sd[h]),F.map((v,h)=>v-sd[h]),k==='ICP'?[8.4]:[]),mn=Math.min(...all),mx=Math.max(...all),X=y=>x0+10+(y-from)/(2024-from)*(pw-20),Y=v=>bot-(v-mn)/(mx-mn)*(bot-top-fs(10)),g=S('g',{});
@@ -583,7 +588,7 @@ V.oos=function(){const A=mkA(),half=W*.46;
  S('text',{x:x0,y:42,'font-size':fs(13),'font-weight':700,fill:css('--ink')},LAY,W<800?'Ngoài mẫu: RMSE VAR/TB':'Ngoài mẫu: tỷ số RMSE (VAR / trung bình lịch sử)');
  [.8,1,1.2,1.4].forEach(v=>{S('line',{x1:x0,x2:xr,y1:Y(v),y2:Y(v),stroke:css('--ink'),'stroke-opacity':v===1?.7:.12,'stroke-width':v===1?2:1,'stroke-dasharray':v===1?'6 4':''});S('text',{x:x0-6,y:Y(v)+4,'text-anchor':'end','font-size':fs(11),fill:css('--mut')},LAY,fv(v,1))});
  S('text',{x:xr,y:Y(1)+fs(16),'text-anchor':'end','font-size':fs(11),fill:css('--mut')},LAY,'= 1: bằng trung bình lịch sử');
- const ob=['GDPG','dIM','dEX','dICP'].map(k=>[k,DAT.oos[k][0],k]).map((o,i)=>{const sl=(xr-x0-40)/4,bw=Math.min(80,sl*.62),x=x0+20+i*sl+(sl-bw)/2,b=S('rect',{x,width:bw,y:Y(1),height:0,fill:col(o[2]),rx:3,opacity:.88},LAY);S('text',{x:x+bw/2,y:H-44,'text-anchor':'middle','font-size':fs(13),'font-weight':700,fill:col(o[2])},LAY,NAME[o[2]]);const t=S('text',{x:x+bw/2,y:Y(o[1])-fs(8),'text-anchor':'middle','font-size':fs(15),'font-weight':700,fill:css('--ink'),opacity:0},LAY,fv(o[1],2));return{b,v:o[1],t}});
+ const ob=['GDPG','dIM','dEX','dICP'].map(k=>[k,DAT.oos[k][0],k]).map((o,i)=>{const sl=(xr-x0-40)/4,bw=Math.min(80,sl*.62),x=x0+20+i*sl+(sl-bw)/2,b=S('rect',{x,width:bw,y:Y(1),height:0,fill:col(o[2]),rx:3,opacity:.88},LAY);S('text',{x:x+bw/2,y:H-44,'text-anchor':'middle','font-size':fs(13),'font-weight':700,fill:col(o[2])},LAY,NAME[o[2]]);const t=S('text',{x:x+bw/2,y:Math.min(Y(o[1]),Y(1))-fs(9),'text-anchor':'middle','font-size':fs(15),'font-weight':700,fill:css('--ink'),opacity:0},LAY,fv(o[1],2));return{b,v:o[1],t}});
  S('text',{x:x0,y:H-12,'font-size':fs(11),fill:css('--mut')},LAY,DAT.oos.GDPG[1]+(W<800?tt(' năm ngoài mẫu (2001–21)',' out-of-sample years'):tt(' năm ngoài mẫu (2001–2021), cửa sổ mở rộng, dự báo trước 1 năm',' out-of-sample years (2001–2021), expanding window, 1-year-ahead forecasts')));
  A.go(1300,k=>{rb.forEach(o=>{o.b.setAttribute('width',Math.max(0,(W*.46-110-70)*o.v/.4*k)+.01);o.t.setAttribute('x',110+(W*.46-110-70)*o.v/.4*k+8)});ob.forEach(o=>{const y1=Y(o.v),y0=Y(1),top=Math.min(y0,y0+(y1-y0)*k);o.b.setAttribute('y',top);o.b.setAttribute('height',Math.abs((y1-y0)*k)+.5);o.t.setAttribute('opacity',k>.9?1:0)})});
  return{set(){},destroy(){A.stop()}}};
@@ -613,11 +618,11 @@ V.ask=function(){const A=mkA(),keys=['EX','IM','ICP','GDPG'],cx=W/2,cy=H*.42,R=M
   const p=S('path',{d:`M${sx} ${sy} Q${(sx+ex)/2+nx*off*1.6} ${(sy+ey)/2+ny*off*1.6} ${ex} ${ey}`,fill:'none',stroke:col(a),'stroke-width':fs(1.6),opacity:.35});drawIn(p,900,300+i*100);arrows.push([a,b,p])}));
  const nodes=keys.map((k,i)=>{const [x,y]=pos[k],g=S('g',{});const bw=Math.min(W*.2,fs(150));S('rect',{x:x-bw/2,y:y-fs(26),width:bw,height:fs(52),rx:fs(10),fill:css('--paper'),stroke:col(k),'stroke-width':fs(2.6)},g);S('text',{x,y:y-fs(2),'text-anchor':'middle','font-size':fs(16),'font-weight':700,fill:col(k)},g,k);S('text',{x,y:y+fs(16),'text-anchor':'middle','font-size':fs(11.5),fill:mut()},g,LANG==='en'?fullE[k]:full[k]);g.style.cursor='pointer';fadeIn(g,500,i*140);
   const on=()=>arrows.forEach(([a,b,p])=>p.setAttribute('opacity',a===k?.95:.1)),off=()=>arrows.forEach(([a,b,p])=>p.setAttribute('opacity',.35));g.addEventListener('pointerenter',on);g.addEventListener('pointerleave',off);g.addEventListener('click',on);return g});
- S('rect',{x:cx-fs(118),y:cy-fs(20),width:fs(236),height:fs(50),rx:fs(10),fill:css('--paper'),stroke:line()},LAY);S('text',{x:cx,y:cy+fs(2),'text-anchor':'middle','font-size':fs(15),'font-weight':700,fill:css('--ink')},LAY,'Chiều tác động');
+ S('rect',{x:cx-fs(LANG==='en'?138:122),y:cy-fs(20),width:fs(LANG==='en'?276:244),height:fs(50),rx:fs(10),fill:css('--paper'),stroke:line()},LAY);S('text',{x:cx,y:cy+fs(2),'text-anchor':'middle','font-size':fs(15),'font-weight':700,fill:css('--ink')},LAY,'Chiều tác động');
  S('text',{x:cx,y:cy+fs(21),'text-anchor':'middle','font-size':fs(11),fill:mut()},LAY,'4 biến · 12 mũi tên · 1 hệ phương trình');
  const row=[['Đối tượng','Subject','EX, IM, GDPG, ICP','EX, IM, GDPG, ICP'],['Phạm vi','Scope','Mỹ · 1970–2021 · 52 năm','United States · 1970–2021 · 52 years'],['Mục đích','Purpose','hiểu tương tác giữa các biến để hỗ trợ chính sách thương mại, đầu tư và tiền tệ','understand how the variables interact to inform trade, investment and monetary policy']];
- const bw=(W-fs(40))/3,by=H-fs(112);row.forEach((r,i)=>{const g=S('g',{});const x=fs(20)+i*bw;S('rect',{x,y:by,width:bw-fs(10),height:fs(98),rx:fs(8),fill:css('--paper'),stroke:line(),'stroke-width':1},g);S('text',{x:x+fs(12),y:by+fs(20),'font-size':fs(11),'font-weight':700,fill:css('--a')},g,LANG==='en'?r[1]:r[0]);
-  wrapTxt(g,x+fs(12),by+fs(38),LANG==='en'?r[3]:r[2],Math.floor((bw-fs(34))/(fs(11)*.52)),fs(11),fs(14));fadeIn(g,500,900+i*200)});
+ const bw=(W-fs(40))/3,by=H-fs(112);row.forEach((r,i)=>{const g=S('g',{});const x=fs(20)+i*bw;S('rect',{x,y:by,width:bw-fs(10),height:fs(98),rx:fs(8),fill:css('--paper'),stroke:line(),'stroke-width':1},g);S('text',{x:x+fs(12),y:by+fs(22),'font-size':fs(W>800?13:11),'font-weight':700,fill:css('--a')},g,LANG==='en'?r[1]:r[0]);
+  wrapTxt(g,x+fs(12),by+fs(43),LANG==='en'?r[3]:r[2],Math.floor((bw-fs(34))/(fs(W>800?12.5:11)*.53)),fs(W>800?12.5:11),fs(W>800?17.5:15));fadeIn(g,500,900+i*200)});
  return{set(){},destroy(){A.stop()}}};
 function wrapTxt(par,x,y,txt,max,size,lh){const w=txt.split(' ');let l='',n=0;const out=[];w.forEach(t=>{if((l+' '+t).trim().length>max){out.push(l);l=t}else l=(l+' '+t).trim()});out.push(l);out.forEach((s,i)=>S('text',{x,y:y+i*lh,'font-size':size,fill:ink()},par,s));return out.length}
 /* vars: nguồn dữ liệu và định nghĩa bốn biến */
@@ -635,7 +640,7 @@ V.vars=function(){const keys=['EX','IM','ICP','GDPG'],D_=[['Xuất khẩu hàng 
 V.varform=function(){const A=mkA();let p=1,tp=1;
  const NAMEV=['ΔEX','GDPG','ΔICP','ΔIM'],g=S('g',{}),top=fs(54);
  S('text',{x:W/2,y:fs(28),'text-anchor':'middle','font-size':fs(15),'font-weight':700,fill:ink()},LAY,'yₜ = δ + Φ₁yₜ₋₁ + … + Φₚyₜ₋ₚ + uₜ');
- function draw(){g.innerHTML='';const P=Math.round(p),cs=Math.min(fs(58),(W-fs(120))/(4*P+(P-1)*.4+.2),(H-fs(54+14+36+165))/4),gap=cs*.4,tw=4*cs*P+gap*(P-1),x0=(W-tw)/2+fs(14),y0=top+fs(14)+Math.max(0,(H-(top+fs(14)+4*cs+fs(36+160)))/3);
+ function draw(){g.innerHTML='';const P=Math.round(p),cs=Math.min(fs(W>800?92:58),(W-fs(120))/(4*P+(P-1)*.4+.2),(H-fs(54+14+36+165))/4),gap=cs*.4,tw=4*cs*P+gap*(P-1),x0=(W-tw)/2+fs(14),y0=top+fs(14)+Math.max(0,(H-(top+fs(14)+4*cs+fs(36+160)))/2);
   for(let b=0;b<P;b++){const bx=x0+b*(4*cs+gap);S('text',{x:bx+2*cs,y:y0-fs(8),'text-anchor':'middle','font-size':fs(11),'font-weight':700,fill:css('--a')},g,'Φ'+'₁₂₃₄₅₆'[b]);
    for(let i=0;i<4;i++)for(let j=0;j<4;j++)S('rect',{x:bx+j*cs+1,y:y0+i*cs+1,width:cs-2,height:cs-2,rx:3,fill:col(VARS[i]),opacity:.28+.1*((i+j+b)%3)},g)}
   VARS.forEach((v,i)=>S('text',{x:x0-fs(8),y:y0+i*cs+cs*.62,'text-anchor':'end','font-size':fs(11),'font-weight':700,fill:col(v)},g,NAMEV[i]));
@@ -647,13 +652,13 @@ V.varform=function(){const A=mkA();let p=1,tp=1;
 /* irfread: chọn cú sốc và biến phản ứng, đọc đường phản ứng từ số liệu */
 V.irfread=function(){const ir=DAT.irf,lo=DAT.lo,hi=DAT.hi,A=mkA();let ri=1,sj=0;
  const NM=['ΔEX','GDPG','ΔICP','ΔIM'];
- const tabs=S('g',{}),g=S('g',{}),f=frame({l:fs(70),t:fs(124),r:W-fs(30),b:H-fs(138),x:[0,10],y:[-1,1],xt:[0,1,2,3,4,5,6,7,8,9,10],xl:tt('năm sau cú sốc','years after the shock'),yf:x=>fv(x,1)});
+ const tabs=S('g',{}),g=S('g',{}),f=frame({l:fs(70),t:fs(124),r:W-fs(30),b:H-fs(W>800?104:138),x:[0,10],y:[-1,1],xt:[0,1,2,3,4,5,6,7,8,9,10],xl:tt('năm sau cú sốc','years after the shock'),yf:x=>fv(x,1)});
  function read(i,j){const s=ir.map(m=>m[i][j]),mx=s.reduce((a,b,h)=>Math.abs(b)>Math.abs(a[0])?[b,h]:a,[s[0],0]),sd=Math.max(...s.map(Math.abs)),z=s.findIndex((v,h)=>h>mx[1]&&Math.abs(v)<.1*Math.abs(mx[0])),cr=s.findIndex((v,h)=>h>0&&Math.sign(v)!==Math.sign(s[0])&&Math.abs(s[0])>1e-6);
   return tt('Cú sốc '+NM[j]+' (1σ) → '+NM[i]+': tác động tức thời '+fv(s[0],2)+(mx[1]>0?'; mạnh nhất ở năm '+mx[1]+' ('+fv(mx[0],2)+')':'; mạnh nhất ngay năm 0')+(cr>0?'; đổi dấu ở năm '+cr:'; không đổi dấu')+(z>0?'; tắt gần hết sau năm '+z:'; còn rõ sau 10 năm')+'.','Shock to '+NM[j]+' (1σ) → '+NM[i]+': impact '+fv(s[0],2)+(mx[1]>0?'; strongest in year '+mx[1]+' ('+fv(mx[0],2)+')':'; strongest at year 0')+(cr>0?'; changes sign in year '+cr:'; no sign change')+(z>0?'; fades after year '+z:'; still visible at year 10')+'.')}
  function draw(){g.innerHTML='';const mn=Math.min(...lo.map(m=>m[ri][sj]),0),mxv=Math.max(...hi.map(m=>m[ri][sj]),0),pd=(mxv-mn)*.15||.1;f.draw(mn-pd,mxv+pd);g.appendChild(f.g);
   const c=col(VARS[sj]),pts=ir.map((m,h)=>[f.X(h),f.Y(m[ri][sj])]);S('path',{d:pathOf(lo.map((m,h)=>[f.X(h),f.Y(m[ri][sj])]))+hi.map((m,h)=>[f.X(10-h),f.Y(hi[10-h][ri][sj])]).map(q=>'L'+q[0]+' '+q[1]).join('')+'Z',fill:c,opacity:.2},g);const ln=S('path',{d:pathOf(pts),fill:'none',stroke:c,'stroke-width':fs(3),'stroke-linejoin':'round'},g);drawIn(ln,900);
   pts.forEach((q,h)=>dot(q[0],q[1],fs(3.4),c,g));
-  const t=read(ri,sj);wrapTxt(g,fs(20),H-fs(70),t,Math.floor((W-fs(40))/(fs(12)*.52)),fs(12),fs(16))}
+  const t=read(ri,sj);wrapTxt(g,fs(20),H-fs(W>800?38:70),t,Math.floor((W-fs(40))/(fs(12)*.52)),fs(12),fs(16))}
  function tabsDraw(){tabs.innerHTML='';const w=(W-fs(100))/4;
   S('text',{x:fs(20),y:fs(20),'font-size':fs(11),'font-weight':700,fill:mut()},tabs,tt('Cú sốc (bấm để chọn)','Shock (click to choose)'));
   VARS.forEach((v,j)=>{const x=fs(20)+j*(w+fs(8)),gg=S('g',{},tabs);S('rect',{x,y:fs(28),width:w,height:fs(24),rx:fs(12),fill:j===sj?col(v):'transparent',stroke:col(v),'stroke-width':fs(1.6)},gg);S('text',{x:x+w/2,y:fs(45),'text-anchor':'middle','font-size':fs(12),'font-weight':700,fill:j===sj?css('--paper'):col(v)},gg,NM[j]);gg.style.cursor='pointer';gg.addEventListener('click',()=>{sj=j;all()})});
@@ -938,7 +943,7 @@ const NEWS=[
 })();
 
 /* ================= hero 3D ================= */
-(function(){const host=$('#hr');if(!host)return;const sc=Scene3(host,{cv:$('#hc'),ry:.62,rx:.4,amp:.3,spd:.42,dist:11,sc:1.2,oy:-.04});
+(function(){const host=$('#hr');if(!host)return;const sc=Scene3(host,{cv:$('#hc'),ry:.62,rx:.36,amp:.22,spd:.42,dist:11,sc:.98,oy:-.075});
  new IntersectionObserver(es=>{sc.paused=!es[0].isIntersecting}).observe(host);
  const keys=['EX','IM','ICP','GDPG'],Z={EX:-1.5,IM:-.5,ICP:.5,GDPG:1.5},X=y=>(y-1970)/51*5-2.5,Yv=v=>(v+4)/22*2.9-1.45,yb=-1.45;
  sc.draw=(S_,t)=>{const prog=RM?1:Math.min(1,Math.max(0,(t-.3)/4.2)),pe=1-Math.pow(1-prog,3),n=pe*51,I=css('--ink');
@@ -993,7 +998,10 @@ function activate(i){if(i===active)return;active=i;const s=STEPS[i];stepEls.forE
  const gg=geom(s.m==='end'?'full':s.m,s.sd||'l');document.body.style.setProperty('--strip',(s.v==='spine'||s.m==='end'?0:STRIP())+'px');spSet(spParams(i),gg,false);
  if(s.m!=='end')swapTo(s,i);else dropView()}
 const goTo=(i,b)=>{i=clamp(i,0,STEPS.length-1);stepEls[i].scrollIntoView({behavior:b||(RM?'auto':'smooth'),block:'center'})};
-let io=null;function observe(){io&&io.disconnect();const mb=mobile();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){clearTimeout(observe.t);const i=+e.target.dataset.i;observe.t=setTimeout(()=>activate(i),50)}}),{rootMargin:mb?'-58% 0px -38% 0px':'-45% 0px -50% 0px'});stepEls.forEach(e=>io.observe(e))}
+let io=null;function observe(){io&&io.disconnect();const mb=mobile();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){clearTimeout(observe.t);const i=+e.target.dataset.i;observe.t=setTimeout(()=>activate(i),50)}}),{rootMargin:mb?'-58% 0px -38% 0px':'-45% 0px -50% 0px'});stepEls.forEach(e=>io.observe(e));if(!observe.s){observe.s=1;
+ /* cuộn nhanh hoặc kéo thanh cuộn: khi dừng, luôn hiện đúng phần đang đứng */
+ const settle=()=>{const mid=innerHeight*(mobile()?.6:.475);let k=-1;stepEls.forEach((e,i)=>{if(e.getBoundingClientRect().top<=mid)k=i});if(k>=0)activate(k);const r=document.body.classList.contains('inrefs'),P=[...$('#pills').children];if(true&&k>=0)P.forEach((b,i)=>b.classList.toggle('on',r?i===P.length-1:i===STEPS[Math.max(0,active)].ch))};
+ let tm;addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(settle,90)},{passive:true})}}
 const MAP=[[0,'Mở đầu','Intro'],[NEWIDX.n6,'Dữ liệu','Data'],[NEWIDX.o3,'Tính dừng','Stationarity'],[NEWIDX.n7,'Mô hình VAR','VAR model'],[NEWIDX.o12,'Quan hệ và cú sốc','Relations and shocks'],[NEWIDX.o20,'Kiểm định','Diagnostics'],[NEWIDX.o23,'Dự báo','Forecast']];
 function buildSteps(){const col=$('#col');col.innerHTML='';stepEls=[];
  STEPS.forEach((s,i)=>{const t=TXT(i),d=document.createElement('article');d.className='step';d.dataset.i=i;d.dataset.m=s.m;d.dataset.s=s.sd||'l';d.id='s'+(i+1);
@@ -1037,4 +1045,13 @@ var t;function go(){clearTimeout(t);t=setTimeout(fit,120)}
 addEventListener('load',go);addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go);
 new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 document.addEventListener('click',go);go()})();</script><script id="homelink">(function(){var b=document.querySelector('header .brand,.bar .brand');if(!b)return;function go(e){if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();location.href='../index.html'}
-b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script></body></html>
+b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script><script id="layout-guard-js">(function(){var r=document.getElementById('refs');if(!r)return;var s=[].slice.call(document.querySelectorAll('#stage,.stage,#pan')).filter(function(e){return getComputedStyle(e).position==='fixed'})[0];function f(){var b=s?s.getBoundingClientRect():null,y=b&&b.height>40?b.bottom-innerHeight*.06:innerHeight*.66;document.body.classList.toggle('inrefs',r.getBoundingClientRect().top<y)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+window.__nw=function(root){
+ var T=/COVID-19|\d+\s×\s\d+(?:\s=\s\d+(?:\s(?:quan sát|observations))?)?|\d+–\d+|S&P 500|VN-Index|Student-t|p-value|[A-Z]{2,}-[A-Z]{2,}|Rot-[A-Z]\w+|(?<![\p{L}\d])[pt](?:\s?bootstrap)?\s?[=<>≥≤]\s?[−-]?\d[\d.,]*\d|(?<![\p{L}])(?:Bảng|Hình|Phần|Chương|Table|Figure|Section)\s\d+|\d[\d.,]*%?\s(?:tuần|phiên|năm|điểm|ngày|lần|quý|tháng|đồng|USD|cent|biến|dòng|hồ sơ|ngân hàng|thị trường|quan sát|weeks?|sessions?|years?|days?|times|months?|points?|banks?|markets?|observations?)(?![\p{L}])/gu;
+ root=root||document;var L=[];
+ root.querySelectorAll('p,li,h1,h2,h3,h4,td,th,dd,dt,figcaption,div>span,.stat span,.ez,.q,.sum').forEach(function(e){if(e.closest('svg,.katex,header,nav,button,.stage,#ov,#lbl'))return;
+  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.parentElement.closest('.nw,.katex,script,style,code,sub,sup'))continue;T.lastIndex=0;if(T.test(t.data)&&!/\$/.test(t.data))L.push(t)}});
+ L=[...new Set(L)];L.forEach(function(t){var f=document.createDocumentFragment(),i=0,m;T.lastIndex=0;while(m=T.exec(t.data)){if(m.index>i)f.append(t.data.slice(i,m.index));var s=document.createElement('span');s.className='nw';s.textContent=m[0];f.append(s);i=m.index+m[0].length}if(i<t.data.length)f.append(t.data.slice(i));t.replaceWith(f)})};
+(function(){var k;function go(){clearTimeout(k);k=setTimeout(function(){window.__nw()},120)}go();addEventListener('load',go);new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('click',go)})();
+</script></body></html>
